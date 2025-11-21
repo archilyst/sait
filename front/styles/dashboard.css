@@ -1,0 +1,282 @@
+.dashboard-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.dashboard-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    color: white;
+}
+
+.dashboard-header h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    background: linear-gradient(135deg, #fff 0%, #e0e7ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.user-welcome {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    display: inline-block;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+/* Новости */
+.sports-news-item,
+.moscow-news-item,
+.tournament-item {
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border-left: 4px solid #3498db;
+    animation: fadeInUp 0.5s ease-out;
+}
+
+.moscow-news-item {
+    border-left-color: #e74c3c;
+}
+
+.tournament-item {
+    border-left-color: #f39c12;
+}
+
+.sports-news-text,
+.moscow-news-text {
+    font-size: 0.9em;
+    line-height: 1.4;
+}
+
+.tournament-name {
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #2c3e50;
+}
+
+.tournament-tier {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.7em;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: white;
+}
+
+.tournament-tier.stier {
+    background: #e74c3c;
+}
+
+.tournament-tier.atier {
+    background: #f39c12;
+}
+
+.tournament-dates {
+    font-size: 0.8em;
+    color: #7f8c8d;
+}
+
+/* Статистика BS */
+.bs-stats .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.bs-stats .stat-item {
+    background: linear-gradient(135deg, var(--bs-blue), #60a5fa);
+    color: white;
+    padding: 1.5rem 1rem;
+    border-radius: 12px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.bs-stats .stat-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+}
+
+.bs-stats .stat-value {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 0.25rem;
+}
+
+.bs-stats .stat-label {
+    font-size: 0.8rem;
+    opacity: 0.9;
+    font-weight: 500;
+}
+
+/* Статистика CS */
+.cs-stats {
+    grid-column: span 1;
+}
+
+.cs-stats-sections {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.cs-stat-section {
+    background: linear-gradient(135deg, var(--cs-orange), #ff8e53);
+    color: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.cs-stat-section:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+}
+
+.cs-stat-section h4 {
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    font-weight: 700;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    padding-bottom: 0.5rem;
+}
+
+.stat-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    font-size: 0.9rem;
+}
+
+.stat-line:last-child {
+    margin-bottom: 0;
+}
+
+/* Погода */
+.real-weather-widget .weather-current {
+    text-align: center;
+    margin-bottom: 15px;
+    padding: 1rem;
+    background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+    color: white;
+    border-radius: 12px;
+}
+
+.real-weather-widget .current-temp {
+    font-size: 2em;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.real-weather-widget .weather-city {
+    font-size: 1em;
+    opacity: 0.9;
+}
+
+.real-weather-widget .weather-forecast {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.real-weather-widget .forecast-item {
+    text-align: center;
+    padding: 8px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.real-weather-widget .forecast-time {
+    font-size: 0.8em;
+    color: #7f8c8d;
+}
+
+.real-weather-widget .forecast-temp {
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .cs-stats-sections,
+    .bs-stats .stats-grid,
+    .weather-times,
+    .valorant-main-stats,
+    .valorant-details {
+        grid-template-columns: 1fr;
+    }
+    
+    .dashboard-header h1 {
+        font-size: 2rem;
+    }
+}
+
+/* Добавить в styles/dashboard.css */
+.error-message {
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid var(--danger);
+    color: var(--danger);
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 500;
+}
+
+.highlight {
+    color: var(--secondary);
+    font-weight: 700;
+}
+
+.success {
+    color: var(--success);
+    font-weight: 600;
+}
+
+.danger {
+    color: var(--danger);
+    font-weight: 600;
+}
+
+.news-placeholder,
+.match-placeholder {
+    text-align: center;
+    color: var(--gray);
+    padding: 2rem;
+    font-style: italic;
+}
+
+/* Анимация пульсации для обновления */
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}

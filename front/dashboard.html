@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameStats - Дашборд</title>
+    <link rel="stylesheet" href="./styles/main.css">
+    <link rel="stylesheet" href="./styles/dashboard.css">
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">GameStats</div>
+            <div class="nav-links">
+                <a href="dashboard.html" class="nav-link active">Дашборд</a>
+                <a href="profile.html" class="nav-link">Профиль</a>
+                <button id="logoutBtn" class="nav-link logout">Выйти</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <div id="dashboardPage" class="page active">
+        <main class="dashboard-container">
+            <header class="dashboard-header">
+                <h1>Игровая статистика</h1>
+                <div class="user-welcome">
+                    Привет, <span id="userName">Пользователь</span>!
+                </div>
+            </header>
+
+            <div class="loading-overlay" id="loadingOverlay">
+                <div class="spinner-large"></div>
+                <p>Загрузка данных...</p>
+            </div>
+
+            <div class="dashboard-grid" id="dashboardContent">
+                <!-- Новости спорта -->
+                <div class="widget sports-news-widget">
+                    <div class="widget-header">
+                        <h3>🏆 Спортивные новости</h3>
+                        <button class="btn-refresh" onclick="dashboard.refreshWidget('sports-news-widget')">🔄</button>
+                    </div>
+                    <div class="widget-content" id="sportsNewsData">
+                        Загрузка...
+                    </div>
+                </div>
+
+                <!-- Статистика BS -->
+                <div class="widget bs-stats">
+                    <div class="widget-header">
+                        <h3>🎮 Статистика BS</h3>
+                        <button class="btn-refresh" onclick="dashboard.loadBsStats()">🔄</button>
+                    </div>
+                    <div class="stats-grid" id="bsStats">
+                        <div class="stat-item">
+                            <span class="stat-value" id="bsTrophies">-</span>
+                            <span class="stat-label">Трофеи</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="bsRank">-</span>
+                            <span class="stat-label">Ранг</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="bsXP">-</span>
+                            <span class="stat-label">Опыт</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="bsWins3v3">-</span>
+                            <span class="stat-label">Победы 3 на 3</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="bsWinsSolo">-</span>
+                            <span class="stat-label">Победы соло ШД</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="bsWinsDuo">-</span>
+                            <span class="stat-label">Победы дуо ШД</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Статистика CS -->
+                <div class="widget cs-stats">
+                    <div class="widget-header">
+                        <h3>🔫 Статистика CS2</h3>
+                        <button class="btn-refresh" onclick="dashboard.loadCsStats()">🔄</button>
+                    </div>
+                    <div class="cs-stats-sections" id="csStats">
+                        <!-- Данные будут загружены через API -->
+                    </div>
+                </div>
+
+                <!-- Погода -->
+                <div class="widget real-weather-widget">
+                    <div class="widget-header">
+                        <h3>🌤️ Погода (реальная)</h3>
+                        <button class="btn-refresh" onclick="dashboard.refreshWidget('real-weather-widget')">🔄</button>
+                    </div>
+                    <div class="widget-content" id="realWeatherData">
+                        Загрузка...
+                    </div>
+                </div>
+
+                <!-- Расписание матчей -->
+                <div class="widget tournament-widget">
+                    <div class="widget-header">
+                        <h3>🎮 Турниры CS</h3>
+                        <button class="btn-refresh" onclick="dashboard.refreshWidget('tournament-widget')">🔄</button>
+                    </div>
+                    <div class="widget-content" id="tournamentScheduleData">
+                        Загрузка...
+                    </div>
+                </div>
+
+                <!-- Новости Москвы -->
+                <div class="widget moscow-news-widget">
+                    <div class="widget-header">
+                        <h3>🏛️ Новости Москвы</h3>
+                        <button class="btn-refresh" onclick="dashboard.refreshWidget('moscow-news-widget')">🔄</button>
+                    </div>
+                    <div class="widget-content" id="moscowNewsData">
+                        Загрузка...
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="./scripts/api.js"></script>
+    <script src="./scripts/dashboard.js"></script>
+</body>
+</html>

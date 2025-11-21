@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameStats - Профиль</title>
+    
+    <link rel="stylesheet" href="./styles/main.css">
+    <link rel="stylesheet" href="./styles/profile.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">GameStats</div>
+            <div class="nav-links">
+                <a href="dashboard.html" class="nav-link">Дашборд</a>
+                <a href="profile.html" class="nav-link active">Профиль</a>
+                <button id="logoutBtn" class="nav-link logout">Выйти</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="profile-container">
+        <header class="profile-header">
+            <h1>Профиль пользователя</h1>
+        </header>
+
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="spinner-large"></div>
+            <p>Загрузка профиля...</p>
+        </div>
+
+        <div class="profile-content" id="profileContent">
+            <div class="profile-card">
+                <h2>Основная информация</h2>
+                <form id="profileForm">
+                    <div class="input-group">
+                        <label for="profileCsNick">Ник в CS2:</label>
+                        <input type="text" id="profileCsNick" placeholder="Введите ваш ник в CS2">
+                        <small>Используется для сбора статистики</small>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="profileBsNick">Ник в BS:</label>
+                        <input type="text" id="profileBsNick" placeholder="Введите ваш ник в BS">
+                        <small>Используется для сбора статистики</small>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Сохранить изменения</button>
+                        <button type="button" class="btn btn-secondary" onclick="window.location.href='dashboard.html'">Назад к дашборду</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="profile-card">
+                <h2>Статус подключения к играм</h2>
+                <div class="connection-status">
+                    <div class="status-item">
+                        <span class="status-label">CS2:</span>
+                        <span class="status-indicator" id="csStatus">Не подключено</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">BS:</span>
+                        <span class="status-indicator" id="bsStatus">Не подключено</span>
+                    </div>
+                </div>
+                
+                <div class="sync-actions">
+                    <small>Последняя синхронизация: <span id="lastSync">никогда</span></small>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="./scripts/api.js"></script>
+    <script src="./scripts/profile.js"></script>
+</body>
+</html>
